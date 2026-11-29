@@ -118,7 +118,7 @@ textarea {
   min-height: 60px;
   margin: 0 -16px;
   padding: calc(env(safe-area-inset-top) + 6px) 10px 6px 16px;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -591,7 +591,7 @@ select.chip {
 /* På denne dag + Lige gemt */
 .callout {
   margin: 14px 0 4px;
-  padding: 14px 14px 14px;
+  padding: 14px 10px 10px;
   border-radius: var(--radius);
   background: var(--gold-soft);
 }
@@ -607,6 +607,8 @@ select.chip {
 }
 
 .callout .card {
+  padding-left: 16px;
+  padding-right: 16px;
   box-shadow: none;
 }
 
@@ -764,6 +766,8 @@ select.chip {
 
 .photo-actions .btn {
   flex: 1 1 140px;
+  padding: 0 12px;
+  white-space: nowrap;
 }
 
 .photo-grid {
