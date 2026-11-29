@@ -11,6 +11,10 @@ import { TagInput } from "./TagInput";
 
 const MAX_PHOTOS = 5;
 
+// Nøgler til nye billeder i listen. Bevidst ikke crypto.randomUUID(): den findes kun over HTTPS,
+// og appen skal også virke på http://192.168.x.x på hjemmenetværket.
+let keyCounter = 0;
+
 type Item =
   | { kind: "existing"; key: string; id: string }
   | { kind: "new"; key: string; file: File; url: string; id?: string; failed?: string };
@@ -92,7 +96,7 @@ export function QuoteForm({ child, allTags, emojis, quote, onSaved, onCancel }: 
     if (files.length === 0) return;
     setItems((prev) => [
       ...prev,
-      ...files.map((file): Item => ({ kind: "new", key: crypto.randomUUID(), file, url: URL.createObjectURL(file) })),
+      ...files.map((file): Item => ({ kind: "new", key: `ny-${++keyCounter}`, file, url: URL.createObjectURL(file) })),
     ]);
     void suggestDate(files);
   }
