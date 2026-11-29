@@ -1,0 +1,23 @@
+# Guldkorn – én container, én database-fil og én billedmappe.
+#
+#   cp .env.example .env     (ret brugere, adgangskoder og barnets fødselsdato)
+#   docker compose up -d --build
+#
+# Alle data ligger i ./data (guldkorn.db + photos/). Backups lander i ./backups.
+services:
+  guldkorn:
+    build: .
+    image: guldkorn:latest
+    container_name: guldkorn
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Faste værdier inde i containeren (overstyrer .env).
+      DATA_DIR: /data
+      BACKUP_DIR: /backups
+      PORT: "3000"
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    volumes:
+      - ./data:/data
+      - ./backups:/backups

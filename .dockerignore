@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+data
+backups
+.env
+.env.local
+test-results
+playwright-report
+.e2e-data
+tests
